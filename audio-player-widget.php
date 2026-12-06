@@ -54,18 +54,22 @@ add_action( 'elementor/widgets/register', 'apw_register_widget' );
 
 /**
  * Register Plyr assets. Only enqueued on demand by the widget.
+ *
+ * Plyr is bundled in assets/vendor/plyr/ rather than loaded from cdn.plyr.io,
+ * so a compromised CDN cannot run script on client sites. See the README in
+ * that folder before upgrading.
  */
 function apw_register_assets(): void {
     wp_register_style(
         'plyr-css',
-        'https://cdn.plyr.io/' . APW_PLYR_VERSION . '/plyr.css',
+        APW_URL . 'assets/vendor/plyr/plyr.css',
         [],
         APW_PLYR_VERSION
     );
 
     wp_register_script(
         'plyr-js',
-        'https://cdn.plyr.io/' . APW_PLYR_VERSION . '/plyr.polyfilled.js',
+        APW_URL . 'assets/vendor/plyr/plyr.polyfilled.min.js',
         [],
         APW_PLYR_VERSION,
         true
@@ -78,5 +82,9 @@ function apw_register_assets(): void {
         APW_VERSION,
         true
     );
+
+    wp_localize_script( 'apw-init', 'apwConfig', [
+        'iconUrl' => APW_URL . 'assets/vendor/plyr/plyr.svg',
+    ] );
 }
 add_action( 'wp_enqueue_scripts', 'apw_register_assets' );

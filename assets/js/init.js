@@ -11,7 +11,14 @@ document.addEventListener( 'DOMContentLoaded', function () {
 		return;
 	}
 
+	// Keep Plyr off cdn.plyr.io: by default it fetches its icon sprite from
+	// there and injects it into the page, and points blankVideo there too.
+	const defaults = { blankVideo: '' };
+	if ( window.apwConfig && window.apwConfig.iconUrl ) {
+		defaults.iconUrl = window.apwConfig.iconUrl;
+	}
+
 	elements.forEach( function ( el ) {
-		new Plyr( el );
+		new Plyr( el, defaults );
 	} );
 } );
