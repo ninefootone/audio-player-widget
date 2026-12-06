@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [1.1.2] — 2026-12-06
 
 ### Security
 - Plyr 3.7.8 is now bundled in `assets/vendor/plyr/` instead of loaded from `cdn.plyr.io`, so a compromised CDN can no longer run script on client sites. The icon sprite is also served locally: Plyr otherwise fetches `plyr.svg` from `cdn.plyr.io` and injects it into the page. Uses the minified polyfilled build (120 KB instead of 315 KB; same code).
